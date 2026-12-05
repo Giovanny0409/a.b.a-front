@@ -2,13 +2,13 @@
 name: qa-playwright
 description: Prueba y valida con Playwright, en la app real (front :4200 y backend :5028), lo que cambió la rama en curso. Elige las suites de e2e/ que recorren las pantallas cambiadas, escribe o actualiza la suite del change con los escenarios de sus specs, corre todo, separa defectos del producto de pruebas viejas o frágiles, corrige lo que es del change y registra lo que no. Úsala sin que la pidan al terminar de implementar un change que toque una pantalla, antes de marcar su tarea de QA y antes de abrir el PR. Úsala también cuando pidan "prueba esto", "valídalo", "haz la QA", "corre las pruebas e2e", "¿funciona en la app?", "revisa la pantalla" o "corre Playwright".
 license: MIT
-compatibility: Requiere Node 22+, las dependencias del proyecto (@playwright/test con Chromium instalado) y el SDK de .NET 9 para el backend.
+compatibility: Requiere Node 22+, las dependencias del proyecto (@playwright/test con Chromium instalado), el SDK de .NET 9 para el backend y Docker Desktop abierto para su base de PostgreSQL.
 metadata:
   version: "1.0"
 ---
 
 La batería de [`e2e/`](../../../e2e/README.md) prueba la app como la usa una persona: el front local de
-la rama contra el backend local y `aba.db`. **Las pruebas unitarias no bastan**: un change puede compilar y
+la rama contra el backend local y su base de desarrollo (PostgreSQL en Docker). **Las pruebas unitarias no bastan**: un change puede compilar y
 pasar sus unitarias y aun así mandar un cuerpo que el backend no entiende o no reflejarse en otra pantalla.
 
 ```bash
@@ -69,12 +69,12 @@ Playwright reutiliza el que tiene el código anterior y la QA prueba lo que no e
    Nunca se debilita una aserción para que pase. Si una prueba no puede verificar lo que la spec pide,
    la spec o la prueba están mal, y eso se pregunta.
 5. **Dejar evidencia** en la tarea de QA de `tasks.md`: suites y resultado (`N pasaron`), el ambiente
-   (front `:4200`, backend `:5028`, `aba.db`), los productos que tocó y los defectos encontrados,
+   (front `:4200`, backend `:5028`, base de desarrollo en PostgreSQL), los productos que tocó y los defectos encontrados,
    con su tarea o su ID de `PENDIENTES`.
 
 ## Datos
 
-- Hasta la entrega, todo en `aba.db` es de prueba (D-06), y las suites escriben ahí. Antes de entregar se
+- Hasta la entrega, todo en la base de desarrollo es de prueba (D-06), y las suites escriben ahí. Antes de entregar se
   limpia y se aísla la batería (P-08).
 - Solo se compra, vende o registra con la mercancía y los proveedores de `e2e/support/catalogo.ts`.
 

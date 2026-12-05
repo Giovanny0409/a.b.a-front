@@ -200,7 +200,7 @@ test.describe('compras y ventas guiadas por el tipo del producto', () => {
 
     test('un error del backend se muestra tal cual y se queda hasta cerrarlo', async ({ page }) => {
       const mensaje = `El producto ${COMEDERO.nombre} es de piezas.`;
-      // Se fuerza la respuesta para no registrar nada en aba.db.
+      // Se fuerza la respuesta para no registrar nada en la base.
       await page.route('**/api/purchases', (route) => route.request().method() === 'POST'
         ? route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ message: mensaje }) })
         : route.continue());

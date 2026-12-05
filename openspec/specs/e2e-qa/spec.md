@@ -65,7 +65,7 @@ verificación de inventario SHALL compararse contra lo que había antes de la pr
 nunca contra un valor absoluto.
 
 #### Scenario: Dos corridas seguidas
-- **WHEN** la suite de compras corre dos veces seguidas contra la misma `aba.db`
+- **WHEN** la suite de compras corre dos veces seguidas contra la misma base de desarrollo
 - **THEN** las dos pasan, y después de la segunda cada producto del catálogo tiene el inventario de las dos compras sumado
 
 ### Requirement: Compras de la misma mercancía con dos proveedores
