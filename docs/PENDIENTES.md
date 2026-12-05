@@ -81,6 +81,7 @@ backend: la columna **Repo** lo dice.
 |---|---|---|---|---|
 | DT-01 | Las plantillas usan `*ngIf` y `*ngFor` (`NgIf`, `NgFor`), que Angular 21 marca como deprecados a favor del control de flujo (`@if`, `@for`). Están en todas las páginas. `ng generate @angular/core:control-flow` los migra | Diagnósticos del IDE en `sales-page.component.ts`, 2026-11-14 | front | Abierto |
 | DT-02 | El `record Supplier(Guid Id, string Name, string Phone)` de `Models/DomainModels.cs` no lo usa nadie: los proveedores salen en los registros de compra y de lote (`SupplierName`, `SupplierPhone`) | Implementación de `migrar-a-postgres`, 2026-12-04 | back | Abierto |
+| DT-03 | `openspec validate --specs --strict` falla en `sales` y `i18n` por un aviso: un requisito con más de 500 caracteres en cada una («Vendedor activo visible y cambiable» en `sales`, el primero de `i18n`). Conviene pasar sus detalles a escenarios o partirlos | Archivo de `migrar-a-postgres`, 2026-12-04 (ya fallaban antes del merge) | front | Abierto |
 
 ## 4. Cerrados
 

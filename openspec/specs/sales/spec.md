@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Cubre la venta de productos varios por pieza (correas, comederos, bebederos, jaulas, etc.), que una venta en lote no venda más inventario del que hay, el vendedor activo con el que se cobra, los modos de venta según el tipo del producto, la existencia a la vista, el ticket con la unidad real y el vendedor, y los diálogos propios para el ID y el fin de venta. La venta por bulto y por kilo en sí aún no está documentada aquí.
+Cubre la venta de productos varios por pieza (correas, comederos, bebederos, jaulas, etc.), que una venta en lote no venda más inventario del que hay, el vendedor activo con el que se cobra, los modos de venta según el tipo del producto, la existencia a la vista, el ticket con la unidad real y el vendedor, los diálogos propios para el ID y el fin de venta, y que una existencia no se venda dos veces en ventas simultáneas. La venta por bulto y por kilo en sí aún no está documentada aquí.
 ## Requirements
 ### Requirement: Vender un producto vario por pieza
 El sistema SHALL permitir registrar una línea de venta por pieza (`unit: piece`) para un producto vario, descontando la cantidad vendida del inventario de piezas disponible de ese producto.
@@ -118,3 +118,16 @@ venta» en el mismo aviso, en lugar de preguntar con un diálogo del navegador.
 #### Scenario: Cobrar sin ticket
 - **WHEN** se cobra una venta y se elige «Nueva venta»
 - **THEN** el carrito queda vacío y no se abre el ticket
+
+### Requirement: Una existencia no se vende dos veces en ventas simultáneas
+Cuando dos ventas intentan descontar el mismo lote al mismo tiempo, el sistema SHALL registrar solo la
+primera que se guarda y SHALL rechazar la otra completa, sin registrar ninguna de sus líneas ni descontar
+inventario, con `409 { message: "El inventario cambió mientras se cobraba. Intenta de nuevo." }`.
+
+#### Scenario: Dos cajas cobran el único bulto
+- **WHEN** dos ventas de 1 bulto del mismo producto se cobran al mismo tiempo y solo hay un bulto sellado
+- **THEN** una venta se registra, la otra responde `409` sin registrarse, y el bulto queda vendido una sola vez
+
+#### Scenario: Reintento después del choque
+- **WHEN** la venta rechazada con `409` se vuelve a cobrar y ya no hay bultos sellados
+- **THEN** el sistema la rechaza con «No hay inventario suficiente para esta venta.»
