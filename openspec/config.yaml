@@ -40,9 +40,9 @@ rules:
     - Si el change toca el backend, separar sus tareas (dotnet build, migración de EF Core) y su
       commit, que va en el repo a.b.a-back.
     - Si el change toca una pantalla, incluir una tarea de QA con la skill qa-playwright antes del
-      PR: las suites de e2e/ de las pantallas que toca, la suite de lo nuevo con los escenarios de
-      sus specs, y la evidencia (suites, resultado, marca de los datos). Si no toca ninguna, la tarea
-      se marca como no aplicable diciendo por qué.
+      PR, con las suites de e2e/ de las pantallas que toca, la suite de lo nuevo con los escenarios
+      de sus specs y la evidencia (suites, resultado, marca de los datos). Si no toca ninguna, la
+      tarea se marca como no aplicable diciendo por qué.
     - Si el change toca el backend, incluir sus pruebas en tests/BackendAba.Tests (PosStore y, si
       cambia el contrato, la API por HTTP).
     - Si el change corrige un defecto, la primera tarea de implementación escribe la prueba que lo

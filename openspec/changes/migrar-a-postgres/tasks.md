@@ -88,8 +88,9 @@
 - [x] 7.2 Compuertas: `npm run build`, `npm test` y `dotnet test`.
   - **Evidencia (2026-12-04):** `npm run build` correcto; `npm test` 32 archivos, 199 pruebas; `dotnet build`
     0 advertencias; `dotnet test` 93 pasan, 0 omitidas (antes 76).
-- [ ] 7.3 `openspec validate migrar-a-postgres --strict`.
-  - **Bloqueado por P-26:** el comando se detiene en `openspec/config.yaml` (línea 43, el renglón que empieza
-    con `PR: `). Con esa línea corregida en una copia temporal, la respuesta es «Change 'migrar-a-postgres'
-    is valid».
+- [x] 7.3 `openspec validate migrar-a-postgres --strict`.
+  - **Evidencia (2026-12-04):** el comando se detenía en `openspec/config.yaml` por P-26 (línea 43, el
+    renglón que empezaba con `PR: `). Con aprobación del usuario se corrigió en este change (la regla dice
+    «antes del PR, con las suites…»), y la respuesta es «Change 'migrar-a-postgres' is valid», sin aviso
+    de `config.yaml`.
 - [x] 7.4 En `docs/PENDIENTES.md`, cerrar P-31 y los registros de fechas y concurrencia con su evidencia.
