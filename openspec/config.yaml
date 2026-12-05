@@ -6,7 +6,8 @@ context: |
   lo que ya está registrado (P-, D-, DT-) no se redescubre, y lo que el change resuelve o encuentra
   se registra ahí.
   Proyecto: punto de venta de Alimentos Balanceados Alonso (forrajería familiar), un solo desarrollador.
-  Frontend en este repo; backend en el repo hermano ../a.b.a-back (ASP.NET Core 9 + EF Core + SQLite).
+  Frontend en este repo; backend en el repo hermano ../a.b.a-back (ASP.NET Core 9 + EF Core + PostgreSQL;
+  la base de desarrollo y las pruebas del back corren en Docker).
   La planeación OpenSpec de los dos repos vive aquí.
   Stack: Angular 21 standalone (sin NgModule por feature), NgRx (actions/effects/reducer/selectors
   por feature), PrimeNG, OpenSpec.

@@ -3,7 +3,7 @@
 ## Purpose
 
 Cubre las pruebas automáticas de la lógica del front (Vitest) y del back (xUnit): cómo se corren, qué
-cubren, que nunca tocan `aba.db`, y que todo change deja pasando las de los repos que toca.
+cubren, que nunca tocan la base de desarrollo, y que todo change deja pasando las de los repos que toca.
 
 ## Requirements
 ### Requirement: Pruebas unitarias del front con un comando

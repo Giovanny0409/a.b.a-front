@@ -17,4 +17,8 @@ npm install
 npm start
 ```
 
+`npm start` levanta, si no están corriendo, la base de desarrollo del backend (PostgreSQL en Docker, con el
+`compose.dev.yml` de `../a.b.a-back`), el backend y el frontend. Requiere **Docker Desktop** abierto y el SDK de
+.NET 9; si Docker está cerrado, el script lo avisa.
+
 El frontend consume el backend de `apiBaseUrl` en `src/environments/` (hoy `http://localhost:5028/api`) y mantiene el estado de la sesion en NgRx. Los providers de la app estan en `src/app/app.config.ts`.

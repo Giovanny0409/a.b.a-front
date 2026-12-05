@@ -95,7 +95,7 @@ test.describe('i18n: textos de es.json', () => {
   test('un mensaje del backend se muestra tal cual', async ({ page }) => {
     const mensaje = 'No hay inventario suficiente para esta venta.';
     // El backend responde así cuando no alcanza el inventario; se fuerza la respuesta para no depender de
-    // la existencia que haya en aba.db.
+    // la existencia que haya en la base.
     await page.route('**/api/sales/batch', (route) => route.fulfill({
       status: 400,
       contentType: 'application/json',

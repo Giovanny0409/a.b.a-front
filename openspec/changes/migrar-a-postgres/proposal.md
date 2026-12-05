@@ -45,6 +45,7 @@ prueba (D-06) y la migración inicial se puede regenerar sin migrar datos:
 - `sales`: una existencia no se vende dos veces aunque dos ventas ocurran al mismo tiempo.
 - `purchases`: un producto nuevo repetido en dos líneas de la misma compra se crea una sola vez.
 - `unit-tests`: las pruebas del back usan un PostgreSQL desechable en lugar de SQLite en memoria.
+- `e2e-qa`: las suites corren contra la base de desarrollo en PostgreSQL, ya no contra `aba.db`.
 
 ## Impact
 
