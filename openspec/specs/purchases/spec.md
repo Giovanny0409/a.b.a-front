@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Cubre cómo se registra en el backend la compra de bultos y de productos varios (correas, vitaminas, comederos, bebederos, jaulas, etc.) para una forrajería, incluyendo dar de alta un producto nuevo desde el propio formulario de compra, conservar el contacto del proveedor, el tipo fijo del producto (bulto o pieza) y el autollenado de la línea con la última compra.
+Cubre cómo se registra en el backend la compra de bultos y de productos varios (correas, vitaminas, comederos, bebederos, jaulas, etc.) para una forrajería, incluyendo dar de alta un producto nuevo desde el propio formulario de compra, conservar el contacto del proveedor, el tipo fijo del producto (bulto o pieza) el autollenado de la línea con la última compra, y que un producto nuevo repetido en la misma compra se cree una sola vez.
 
 ## Requirements
 
@@ -66,3 +66,15 @@ SHALL quedarse como los capture la persona. Un nombre nuevo SHALL dejar la líne
 #### Scenario: Producto nuevo
 - **WHEN** se escribe un nombre que no existe
 - **THEN** el tipo se puede elegir y la categoría y los precios no se llenan
+
+### Requirement: Un producto nuevo repetido en la misma compra se crea una vez
+Cuando varias líneas de una misma compra traen un producto que todavía no existe con el mismo nombre
+normalizado, el sistema SHALL crear un solo producto y asociarle todas esas líneas.
+
+#### Scenario: Dos líneas del mismo producto nuevo
+- **WHEN** se registra una compra con dos líneas `bag` de «Avena Rolada», que no existe todavía
+- **THEN** el sistema crea un solo producto «Avena Rolada» con los bultos de las dos líneas
+
+#### Scenario: Dos líneas del mismo producto nuevo con tipos distintos
+- **WHEN** se registra una compra con una línea `bag` y otra `unit` de un producto nuevo con el mismo nombre
+- **THEN** el sistema rechaza la compra con `400 { message }` y no crea ningún producto
