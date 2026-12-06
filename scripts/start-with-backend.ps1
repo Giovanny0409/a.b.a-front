@@ -21,6 +21,12 @@ try {
 if ($backendListening) {
   Write-Host 'Backend ya esta activo en http://localhost:5028'
 } else {
+  Write-Host 'Levantando la base de desarrollo (PostgreSQL)...'
+  node (Join-Path $PSScriptRoot 'backend/start-dev-db.mjs') $backendPath
+  if ($LASTEXITCODE -ne 0) {
+    exit 1
+  }
+
   Write-Host 'Iniciando backend en http://localhost:5028...'
   Start-Process -FilePath 'dotnet' -ArgumentList 'run' -WorkingDirectory $backendPath -WindowStyle Hidden
   Start-Sleep -Seconds 4
