@@ -19,10 +19,14 @@
 
 - Sistema de punto de venta para **Alimentos Balanceados Alonso** (forrajería): ventas, compras, inventario, tablero y gastos.
 - Este repositorio (`aba-punto-venta`, remoto `a.b.a-front`) es el **frontend**. El backend vive por separado en
-  el repo hermano `../a.b.a-back` (ASP.NET Core 9 + EF Core + SQLite, remoto `a.b.a-back`), corriendo en
+  el repo hermano `../a.b.a-back` (ASP.NET Core 9 + EF Core + PostgreSQL, remoto `a.b.a-back`), corriendo en
   `http://localhost:5028`. Ambos se arrancan juntos con `npm start` (`scripts/start-with-backend.ps1`, que busca el
   backend en `../a.b.a-back` o en la ruta de la variable de entorno `ABA_BACKEND_PATH`), pero son
   **repos de Git independientes** — un cambio que toque ambos genera commits/PRs separados, uno por repo.
+- **Docker Desktop es requisito.** La base de desarrollo es un PostgreSQL en Docker (`compose.dev.yml` del back):
+  `npm start` y `npm run test:e2e` la levantan solos antes de `dotnet run` (`scripts/backend/start-dev-db.mjs`, que
+  avisa si Docker no está abierto), y las pruebas del back (`dotnet test`) usan un PostgreSQL desechable de
+  Testcontainers.
 - Cambios que requieran datos o endpoints nuevos casi siempre implican tocar **ambos** repos: valida el contrato
   (forma del JSON, nombres de propiedades) contra los controladores y modelos reales del backend, no solo contra
   lo que el frontend espera.
@@ -226,7 +230,7 @@ Al generar o actualizar artefactos en `openspec/changes/<id>/` (`proposal.md`, `
 
 - Antes de cualquier cambio o de generar tareas OpenSpec: **consultar este archivo y `docs/PENDIENTES.md`**.
 - **Claude crea las ramas y hace los commits.** **Pregunta antes** de hacer push, abrir un PR y cualquier acción
-  difícil de revertir (borrar `aba.db`, reescribir historia). Una aprobación vale para ese paso, no para los
+  difícil de revertir (borrar la base de desarrollo, reescribir historia). Una aprobación vale para ese paso, no para los
   siguientes.
 - **La memoria del agente es solo para hechos de la máquina** (rutas, herramientas instaladas). Lo que es del
   proyecto (decisiones, pendientes, contexto de un change) va al repositorio, para que sobreviva a un cambio de

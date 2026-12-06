@@ -4,7 +4,8 @@
 
 Batería de pruebas de punta a punta con [Playwright](https://playwright.dev/) que prueba la app como la
 usa una persona: el front local (`http://127.0.0.1:4200`) contra el backend local
-(`http://localhost:5028`) y su base `aba.db`. No hay login que preparar; la app no tiene autenticación,
+(`http://localhost:5028`) y su base de desarrollo (el PostgreSQL de `compose.dev.yml` del backend, en Docker).
+No hay login que preparar; la app no tiene autenticación,
 salvo el ID de vendedor de Ventas.
 
 ## Alcance
@@ -28,6 +29,8 @@ salvo el ID de vendedor de Ventas.
   muestra la existencia; el ticket y el Historial de una pieza dicen «1 pieza», con el vendedor. En Compras,
   un producto existente llena su línea y uno nuevo no. Los avisos: compra y gasto registrados, error del
   backend que se queda, borrado de ticket cancelado y un solo aviso de sin conexión con «Reintentar».
+- `historial-hora`: una venta cobrada en Ventas sale en el Historial con la hora local en que se hizo (el
+  navegador corre en `America/Mexico_City`), y no con la de UTC (P-36). Verifica que `soldAt` llega con `Z`.
 - Fuera de alcance por ahora: los flujos de Gastos, Historial y Tablero (P-15; `i18n` solo recorre sus
   textos), CI y otros navegadores.
 
@@ -48,6 +51,9 @@ e2e/
 ├── compras-ventas-guiadas/
 │   ├── compras-ventas-guiadas.locators.ts # locators de Ventas, Compras e Historial
 │   └── compras-ventas-guiadas.spec.ts
+├── historial-hora/
+│   ├── historial-hora.locators.ts         # tabla de ventas del Historial
+│   └── historial-hora.spec.ts             # hora local de una venta (P-36)
 ├── i18n/
 │   └── i18n.spec.ts                       # textos, ortografía, formato es-MX y mensajes del backend
 └── ventas/
@@ -69,16 +75,17 @@ npx playwright show-trace test-results/<prueba>/trace.zip
 
 - Playwright revisa por separado el backend (`http://localhost:5028/api/products`) y el front
   (`http://127.0.0.1:4200`). Reutiliza el que ya responda y arranca solo el que falte: `dotnet run
-  --launch-profile http` en `../a.b.a-back` (o en `ABA_BACKEND_PATH`) y `ng serve` en `:4200`. Espera hasta
-  180 s a los dos y, al terminar, cierra solo lo que arrancó.
+  --launch-profile http` en `../a.b.a-back` (o en `ABA_BACKEND_PATH`), después de levantar su PostgreSQL de
+  desarrollo con `scripts/backend/start-dev-db.mjs` (avisa si Docker no está abierto), y `ng serve` en
+  `:4200`. Espera hasta 180 s a los dos y, al terminar, cierra solo lo que arrancó.
 - Si cambiaste el back, detén el backend que esté corriendo antes de la batería: si no, Playwright reutiliza
   el que tiene el código anterior.
-- La primera vez en una máquina: `npm ci` y `npx playwright install chromium`.
+- La primera vez en una máquina: `npm ci` y `npx playwright install chromium`, y Docker Desktop abierto.
 - La QA de cada change se hace con la skill `qa-playwright` (`.claude/skills/qa-playwright/SKILL.md`).
 
 ## Datos de prueba
 
-- Las suites escriben en `aba.db`. Hasta la entrega todo lo que hay ahí es de prueba (D-06 de
+- Las suites escriben en la base de desarrollo. Hasta la entrega todo lo que hay ahí es de prueba (D-06 de
   `docs/PENDIENTES.md`).
 - Los datos salen de `support/catalogo.ts`: productos y proveedores con nombres reales, siempre los
   mismos (D-07). El back reutiliza productos y proveedores por nombre, así que cada corrida suma
